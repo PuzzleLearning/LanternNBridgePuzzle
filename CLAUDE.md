@@ -6,14 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A single-script solution to a puzzle (see `README.md`): `n` people cross a bridge at night, two at a time, sharing one torch that must travel back with somebody after every outward trip. A pair walks at the slower one's pace. What is the fastest schedule?
 
-The whole program is `bridge_puzzle.py` — `solve()` runs Dijkstra over `(who is still on the near bank, which side the torch is on)`, `greedy_schedule()` builds the same optimum from the closed-form rule, `format_schedule()` renders, `main()` wires up argparse. `tools/make_banner.py` imports the solver and draws `docs/banner-{dark,light}.svg` from the real answer. There is no package structure, no test suite, and no build step.
+The whole program is `bridge_puzzle.py` — `solve()` runs Dijkstra over `(who is still on the near bank, which side the torch is on)`, `greedy_schedule()` builds the same optimum from the closed-form rule, `format_schedule()` renders, `main()` wires up argparse. There is no package structure, no test suite, and no build step.
+
+`tools/make_banner.py` imports the solver and draws `docs/banner-{dark,light}.svg` from the real answer. It is **local-only and gitignored** — the generated banners are committed, the generator is not — so it may be missing from a fresh clone. Do not add it back to git.
 
 ## Running
 
 ```
 python bridge_puzzle.py                  # the default 1 3 4 6 8 9 party
 python bridge_puzzle.py -t 1 2 5 10 -l 17
-python tools/make_banner.py              # regenerate both banners
+python tools/make_banner.py              # regenerate both banners (local-only script)
 ```
 
 Python 3.10+, no third-party dependencies. The system `python3` on this machine is 3.9 and fails at import on the `list[str] | None` annotation and on `slots=True`; use `~/miniconda3/envs/py_313/bin/python` (or `py_310`) to actually run it.
